@@ -14,6 +14,13 @@ export function iniciarIntro() {
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
 
+  // Celular: a barra de endereço que some/aparece muda a altura da tela e fazia o
+  // ScrollTrigger recalcular no meio da rolagem (o "pulo"). E a rolagem por toque roda
+  // fora do JS, então a seção andava antes de ser fixada. normalizeScroll traz a rolagem
+  // para o mesmo passo do JS durante a abertura.
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  if (ScrollTrigger.isTouch === 1) ScrollTrigger.normalizeScroll(true);
+
   const abertura = document.querySelector(".abertura");
   const capa = abertura.querySelector(".capa");
   const logo = abertura.querySelector(".capa__logo");
@@ -24,7 +31,8 @@ export function iniciarIntro() {
 
   // Geometria (sem transformações: offset* ignora transform)
   const W = () => abertura.clientWidth;
-  const H = () => abertura.clientHeight;
+  // altura VISÍVEL (sem a área atrás da barra de endereço)
+  const H = () => Math.min(abertura.clientHeight, window.innerHeight);
   const cw = () => cookie.offsetWidth;
   const centroX = () => cookie.offsetLeft + cw() / 2;
   const centroY = () => cookie.offsetTop + cookie.offsetHeight / 2;
