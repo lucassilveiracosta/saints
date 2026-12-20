@@ -1,0 +1,51 @@
+/* Estampas A/B/C, cortes angulares, faixa-marca e ilustração do cookie */
+
+/* Cookie vetorial da marca (cookie com mordida), tingido por --cor-cookie */
+.cookie-arte {
+  display: block; width: 100%; height: 100%;
+  background: var(--cor-cookie, var(--sc-caramelo));
+  -webkit-mask: url("../assets/logo/cookie-unico.svg") center / contain no-repeat;
+          mask: url("../assets/logo/cookie-unico.svg") center / contain no-repeat;
+}
+
+/* C · Fileira de cookies (ladrilho do manual, meio passo) */
+.fileira {
+  height: 96px;
+  background: url("../assets/patterns/estampa-cookies-ladrilho.svg") 0 0 / 118px 96px repeat-x var(--sc-creme);
+}
+
+/* B · Cortes a 45°: a seção avança sobre a anterior com um canto chanfrado
+   e uma faixa caramelo paralela, como na estampa geométrica do manual. */
+.corte-chevron, .corte-diagonal { position: relative; --corte: clamp(36px, 6vw, 80px); --faixa: 14px; }
+.corte-chevron::before, .corte-diagonal::before,
+.corte-chevron::after,  .corte-diagonal::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--corte);
+  pointer-events: none;
+}
+.corte-chevron::before { background: var(--sc-caramelo); height: calc(var(--corte) + var(--faixa));
+  clip-path: polygon(0 calc(100% - var(--faixa)), var(--corte) 0, 100% 0, 100% 100%, 0 100%); }
+.corte-chevron::after  { background: inherit; clip-path: polygon(0 100%, var(--corte) 0, 100% 0, 100% 100%); }
+.corte-diagonal::before { background: var(--sc-caramelo); height: calc(var(--corte) + var(--faixa));
+  clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% calc(100% - var(--faixa)), 100% 100%, 0 100%); }
+.corte-diagonal::after  { background: inherit; clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% 100%, 0 100%); }
+/* na seção escura a faixa vira canela, para não competir com o caramelo do conteúdo */
+.corte-diagonal--escuro::before { background: var(--sc-canela); }
+.corte-chevron--canela::before { background: var(--sc-chocolate); }
+
+/* A · Faixa-marca gigante cortada na base do rodapé (o próprio logotipo, tom sobre tom) */
+.faixa-marca {
+  height: clamp(52px, 10vw, 150px); margin-top: var(--secao-curta);
+  background: var(--chocolate-tom);
+  -webkit-mask: url("../assets/logo/logo-horizontal-caramelo.svg") 50% 0 / 112vw auto no-repeat;
+          mask: url("../assets/logo/logo-horizontal-caramelo.svg") 50% 0 / 112vw auto no-repeat;
+}
+
+/* Skeleton: cookies-esqueleto com brilho */
+.skeleton, .skeleton-linha {
+  background: linear-gradient(100deg, var(--creme-tostado) 30%, var(--sc-creme) 50%, var(--creme-tostado) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skeleton-linha { border-radius: var(--raio-cartao); margin-bottom: 12px; border: 0 !important; }
+.skeleton-linha::before { display: none; }
+@keyframes shimmer { to { background-position: -200% 0; } }

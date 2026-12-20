@@ -1,0 +1,107 @@
+/* 9. Formulário de pedido + comanda (recibo serrilhado) */
+
+.pedido { padding-block: var(--secao); }
+.pedido__cabeca, .pedido__grade { max-width: var(--container); margin-inline: auto; }
+.pedido__cabeca { display: grid; gap: 14px; margin-bottom: 40px; }
+.pedido__cabeca h2 { font-size: clamp(2.75rem, 8vw, 6rem); line-height: .95; color: var(--sc-caramelo); }
+
+.pedido__grade { display: grid; gap: 40px; align-items: start; }
+@media (min-width: 960px) {
+  .pedido__grade { grid-template-columns: 7fr 5fr; gap: 64px; }
+  .comanda { position: sticky; top: calc(var(--topo-altura) + 32px); }
+}
+
+.formulario { display: grid; gap: 26px; }
+.campo { display: grid; gap: 8px; }
+.campo label, .campo-grupo legend {
+  font: 700 var(--t-rotulo)/1.3 var(--font-body); letter-spacing: .12em; text-transform: uppercase;
+}
+.campo-grupo { border: 0; margin: 0; padding: 0; display: grid; gap: 12px; }
+.campo-grupo legend { padding: 0; margin-bottom: 12px; }
+.opcional { font-weight: 500; letter-spacing: .04em; text-transform: none; opacity: .8; margin-left: 6px; }
+
+.campo input, .campo textarea {
+  width: 100%; min-height: 52px; padding: 14px 16px;
+  background: transparent;
+  border: 0; border-bottom: 2px solid var(--sc-chocolate);
+  border-radius: var(--raio-campo) var(--raio-campo) 0 0;
+  font-size: 1rem; font-weight: 500;
+  transition: background var(--d-micro) var(--suave);
+}
+.campo input:hover, .campo textarea:hover { background: color-mix(in srgb, var(--creme-tostado) 50%, transparent); }
+.campo input:focus, .campo textarea:focus { background: var(--creme-tostado); outline: none; border-bottom-color: var(--sc-caramelo); }
+.campo textarea { resize: vertical; min-height: 96px; }
+.campo input::placeholder, .campo textarea::placeholder { color: color-mix(in srgb, var(--sc-chocolate) 70%, var(--sc-creme)); }
+.campo input[aria-invalid="true"] { border-bottom-color: var(--sc-chocolate); background: var(--creme-tostado); }
+
+.erro { color: var(--sc-chocolate); font-weight: 700; font-size: .9rem; min-height: 0; }
+.erro:not(:empty)::before { content: "! "; color: var(--sc-caramelo); font-weight: 700; }
+
+/* Tipo de pedido: pílulas */
+.opcoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.opcao { position: relative; }
+.opcao input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.opcao span {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px;
+  border: 1.5px solid var(--sc-chocolate); border-radius: var(--raio-pill);
+  font: 600 var(--t-rotulo)/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase;
+}
+.opcao input:checked + span { background: var(--sc-chocolate); color: var(--sc-creme); }
+.opcao input:focus-visible + span { outline: 3px solid var(--sc-caramelo); outline-offset: 3px; }
+
+/* Lista de sabores com − qtd + */
+.lista-sabores { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1.5px solid var(--sc-chocolate); }
+.sabor {
+  display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 14px;
+  padding: 10px 0; border-bottom: 1px solid var(--linha);
+}
+.sabor .cookie-arte { width: 36px; height: 36px; }
+.sabor__nome { font-weight: 600; line-height: 1.3; }
+.sabor__nome small { display: block; font-weight: 500; font-size: .8rem; opacity: .85; }
+.sabor.tem-itens .sabor__nome { font-weight: 700; }
+.sabor.tem-itens .qtd { background: var(--sc-chocolate); color: var(--sc-creme); }
+.sabor.tem-itens .qtd button:hover { background: var(--sc-canela); }
+
+.confirmacao {
+  padding: 18px 20px; border-radius: var(--raio-campo);
+  background: var(--sc-chocolate); color: var(--sc-creme); font-weight: 600;
+}
+
+/* Comanda: papel com serrilha em cima e embaixo, moldura dupla do selo */
+.comanda { filter: drop-shadow(0 18px 24px rgba(97, 46, 21, .22)); }
+.comanda__papel {
+  --dente: 12px;
+  background: var(--sc-creme);
+  padding: calc(var(--dente) + 28px) 28px calc(var(--dente) + 28px);
+  display: grid; gap: 16px;
+  /* serrilha: recorta semicírculos nas bordas superior e inferior */
+  -webkit-mask:
+    radial-gradient(circle at 50% 0, transparent calc(var(--dente) * .55), #000 calc(var(--dente) * .55 + .5px)) top / calc(var(--dente) * 2) var(--dente) repeat-x,
+    radial-gradient(circle at 50% 100%, transparent calc(var(--dente) * .55), #000 calc(var(--dente) * .55 + .5px)) bottom / calc(var(--dente) * 2) var(--dente) repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--dente) + 1px) no-repeat;
+          mask:
+    radial-gradient(circle at 50% 0, transparent calc(var(--dente) * .55), #000 calc(var(--dente) * .55 + .5px)) top / calc(var(--dente) * 2) var(--dente) repeat-x,
+    radial-gradient(circle at 50% 100%, transparent calc(var(--dente) * .55), #000 calc(var(--dente) * .55 + .5px)) bottom / calc(var(--dente) * 2) var(--dente) repeat-x,
+    linear-gradient(#000 0 0) center / 100% calc(100% - 2 * var(--dente) + 1px) no-repeat;
+  box-shadow: inset 0 0 0 10px var(--sc-creme), inset 0 0 0 11.5px var(--sc-chocolate),
+              inset 0 0 0 15px var(--sc-creme), inset 0 0 0 19px var(--sc-chocolate);
+}
+.comanda__titulo {
+  font: 400 2.5rem/1 var(--font-display); letter-spacing: 0; text-transform: none; text-align: center;
+  padding: 8px 0 14px; border-bottom: 1.5px dashed var(--sc-chocolate);
+}
+.comanda__itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.comanda__itens li { display: grid; grid-template-columns: 2.6em 1fr auto; gap: 8px; align-items: baseline; }
+.comanda__itens .q { font: 400 1.35rem/1 var(--font-display); color: var(--sc-caramelo); }
+.comanda__vazia { text-align: center; font-size: .95rem; padding: 8px 0; }
+.comanda__total {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-top: 14px; border-top: 1.5px dashed var(--sc-chocolate);
+  font: 700 var(--t-rotulo)/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase;
+}
+.comanda__total strong { font: 400 1.75rem/1 var(--font-display); letter-spacing: 0; text-transform: none; }
+.comanda__valor { text-align: right; font-weight: 600; }
+.comanda__limpar {
+  justify-self: center; background: none; border: 0; padding: 10px; cursor: pointer;
+  font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+}

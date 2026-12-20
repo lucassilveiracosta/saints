@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Saint's Cookies · Cookies gourmet artesanais em Recife</title>
+  <meta name="description" content="Cookies gourmet artesanais feitos com exagero em Recife-PE. Veja o cardápio e peça pelo WhatsApp.">
+  <meta name="theme-color" content="#612e15">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Saint's Cookies · Feitos com exagero">
+  <meta property="og:description" content="Cookies gourmet artesanais em Recife. Escolha seus sabores e peça pelo WhatsApp.">
+  <!-- Trocar pela URL absoluta quando houver domínio -->
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/favicon-512.png">
+
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Montserrat + DM Serif Display (PROVISÓRIO: sai quando a Rabert Conan chegar) -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/logo/logo-principal-chocolate-bg.svg">
+  <link rel="preload" as="image" href="assets/logo/cookie-unico.svg" crossorigin>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/padroes.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/cardapio.css">
+  <link rel="stylesheet" href="css/formulario.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Saint's Cookies",
+    "slogan": "Feitos com exagero",
+    "servesCuisine": "Cookies gourmet artesanais",
+    "telephone": "+55 81 99802-2315",
+    "address": { "@type": "PostalAddress", "addressLocality": "Recife", "addressRegion": "PE", "addressCountry": "BR" },
+    "sameAs": ["https://www.instagram.com/saints_cookie/"]
+  }
+  </script>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="is-loading">
+
+  <!-- Ícones de linha da marca (traço único, 1.75) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.3-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5 0a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.4.4 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.4Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-forno" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="36" height="36" rx="6"/><path d="M6 15h36"/><circle cx="13" cy="10.5" r="1.2"/><circle cx="19" cy="10.5" r="1.2"/><rect x="12" y="21" width="24" height="15" rx="3"/><path d="M17 26c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0"/></symbol>
+    <symbol id="i-micro" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="40" height="30" rx="5"/><rect x="9" y="14" width="24" height="20" rx="3"/><path d="M38 15v4M38 25v.01M38 30v.01"/><path d="M14 28h14"/></symbol>
+    <symbol id="i-airfryer" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6h24a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z"/><circle cx="24" cy="14" r="3.5"/><path d="M8 22h32"/><rect x="14" y="27" width="20" height="10" rx="2.5"/><path d="M20 27v-2.5h8V27"/></symbol>
+    <symbol id="i-caixa" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h36v24a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V16Z"/><path d="M4 10h40v6H4z"/><path d="M24 10v32"/><path d="M24 10c-3-6-10-6-10-1.5S20 10 24 10c4 0 10 2 10-1.5S27 4 24 10Z"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <!-- 0. PRELOADER: o ícone dos dois cookies vai assando de baixo para cima -->
+  <div id="preloader" class="preloader" role="status" aria-live="polite">
+    <div class="preloader__cookie" aria-hidden="true"><span class="preloader__fill" id="load-fill"></span></div>
+    <p class="preloader__texto">assando seus cookies… <span id="load-pct">0</span>%</p>
+  </div>
+
+  <a class="pular-conteudo" href="#cardapio">Pular para o cardápio</a>
+
+  <!-- Menu fixo -->
+  <header class="topo" id="topo">
+    <a class="topo__marca" href="#inicio" aria-label="Saint's Cookies, voltar ao início">
+      <img src="assets/logo/logo-horizontal-caramelo.svg" alt="Saint's Cookies" width="150" height="18">
+    </a>
+    <nav class="topo__nav" aria-label="Seções">
+      <a href="#inicio">Início</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#personalizado">Personalizado</a>
+      <a href="#aquecer">Como aquecer</a>
+      <a class="topo__pedir" href="#pedido">Pedir <span class="contador" data-contador hidden>0</span></a>
+    </nav>
+  </header>
+
+  <main id="landing">
+
+    <!-- 1 + 2. ABERTURA: a tampa da caixa (intro) se abre sobre o hero -->
+    <section class="abertura" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero">
+        <h1 class="hero__titulo" id="hero-titulo">Feitos com exagero.</h1>
+        <p class="hero__texto">Cookies gourmet artesanais, assados em Recife. Seu momento feliz começa aqui.</p>
+        <div class="hero__acoes">
+          <a class="botao" href="#cardapio">Ver o cardápio</a>
+          <a class="botao botao--contorno" href="#pedido">Pedir no WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- FOTO FINAL: quando houver cookie-hero.webp (macro, luz quente, fundo da paleta), trocar a ilustração por <img fetchpriority="high"> mantendo a classe -->
+      <div class="cookie-voador" aria-hidden="true"><span class="cookie-arte"></span></div>
+
+      <div class="capa" aria-hidden="true">
+        <img class="capa__logo" src="assets/logo/logo-principal-chocolate-bg.svg" alt="" width="420" height="270">
+        <p class="capa__dica">role para provar <span class="capa__seta">↓</span></p>
+      </div>
+      <a class="capa__pular" href="#queridinhos">Pular abertura</a>
+    </section>
+
+    <!-- fileira de cookies (estampa C) -->
+    <div class="fileira" aria-hidden="true"></div>
+
+    <!-- 3. MAIS PEDIDOS -->
+    <section class="queridinhos" id="queridinhos" aria-labelledby="queridinhos-titulo">
+      <div class="queridinhos__cabeca">
+        <h2 id="queridinhos-titulo">Os queridinhos</h2>
+        <p>Os três que mais saem da nossa cozinha. Se é a primeira vez, comece por aqui.</p>
+        <img class="queridinhos__selo" src="assets/logo/logo-redonda-caramelo.svg" alt="" width="114" height="164" loading="lazy">
+      </div>
+      <ol class="ranking" id="ranking" aria-live="polite">
+        <li class="ranking__item skeleton-linha"></li>
+        <li class="ranking__item skeleton-linha"></li>
+        <li class="ranking__item skeleton-linha"></li>
+      </ol>
+    </section>
+
+    <!-- 4. SOBRE -->
+    <section class="sobre secao-escura corte-chevron" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="sobre__grade">
+        <h2 class="sobre__titulo" id="sobre-titulo">Receita de casa, mão pesada no recheio.</h2>
+        <!-- TEXTO PROVISÓRIO: substituir pela história real da Saint's -->
+        <div class="sobre__texto">
+          <p>Cookie bom é o que lembra casa: a borda que estala, o meio ainda macio, o chocolate que suja o dedo. A gente faz assim, em fornadas pequenas, com receita caseira e sem economizar no que importa.</p>
+          <p>É o nosso jeito de caber nos seus pequenos momentos: o café da tarde, o presente de última hora, a mesa da festa.</p>
+        </div>
+        <img class="sobre__selo" src="assets/logo/logo-redonda-chocolate-bg.svg" alt="" width="150" height="216" loading="lazy">
+      </div>
+    </section>
+
+    <!-- 5. CARDÁPIO -->
+    <section class="cardapio corte-diagonal" id="cardapio" aria-labelledby="cardapio-titulo">
+      <div class="cardapio__cabeca">
+        <h2 id="cardapio-titulo">Cardápio</h2>
+        <p>Toque no cookie para ver ingredientes e alergênicos. O que você adicionar já vai para o pedido.</p>
+      </div>
+      <div class="abas" role="tablist" aria-label="Categorias do cardápio" id="abas"></div>
+      <div class="cardapio__painel" id="painel" role="tabpanel" tabindex="0">
+        <div class="grade-cookies" id="grade">
+          <div class="cartao-esqueleto"><span class="skeleton circulo"></span><span class="skeleton barra"></span><span class="skeleton barra curta"></span></div>
+          <div class="cartao-esqueleto"><span class="skeleton circulo"></span><span class="skeleton barra"></span><span class="skeleton barra curta"></span></div>
+          <div class="cartao-esqueleto"><span class="skeleton circulo"></span><span class="skeleton barra"></span><span class="skeleton barra curta"></span></div>
+        </div>
+      </div>
+      <noscript><p class="aviso-noscript">O cardápio interativo precisa de JavaScript. Fale com a gente direto no <a href="https://wa.me/5581998022315">WhatsApp</a>.</p></noscript>
+    </section>
+
+    <!-- 6. PERSONALIZADO & EVENTOS -->
+    <section class="personalizado corte-chevron corte-chevron--canela" id="personalizado" aria-labelledby="personalizado-titulo">
+      <div class="personalizado__grade">
+        <div class="personalizado__texto">
+          <h2 id="personalizado-titulo">Do seu jeito.</h2>
+          <p>Mini cookies para a mesa de doces, caixa com a logo da sua empresa, sabor criado para o seu aniversário. Conte o que você imagina e a gente monta junto, com data e quantidade combinadas pelo WhatsApp.</p>
+          <ul class="eventos" aria-label="Tipos de encomenda">
+            <li>Casamentos</li>
+            <li>Aniversários</li>
+            <li>Corporativo</li>
+            <li>Lembrancinhas</li>
+          </ul>
+          <a class="botao botao--creme" href="#pedido" data-tipo="Evento">Montar uma encomenda</a>
+        </div>
+        <div class="personalizado__janela" aria-hidden="true">
+          <img class="personalizado__selo" src="assets/logo/logo-redonda-creme.svg" alt="" width="140" height="201" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COMO AQUECER: a etiqueta de instruções da caixa -->
+    <section class="aquecer" id="aquecer" aria-labelledby="aquecer-titulo">
+      <div class="etiqueta">
+        <div class="etiqueta__cabeca">
+          <h2 id="aquecer-titulo">Como aquecer</h2>
+          <!-- Tempos e temperaturas PROVISÓRIOS: confirmar com a Saint's -->
+          <p>Cookie fica melhor morno, com o recheio mole de novo. Escolha o que você tem em casa:</p>
+        </div>
+        <ol class="metodos">
+          <li class="metodo">
+            <svg class="metodo__icone" aria-hidden="true"><use href="#i-forno"/></svg>
+            <h3>Forno</h3>
+            <p class="metodo__medida">180 °C <span>por</span> 3 min</p>
+            <p>Pré-aqueça e deixe o cookie numa assadeira, sem embalagem. Sai com a borda crocante de novo.</p>
+          </li>
+          <li class="metodo">
+            <svg class="metodo__icone" aria-hidden="true"><use href="#i-airfryer"/></svg>
+            <h3>Air fryer</h3>
+            <p class="metodo__medida">160 °C <span>por</span> 2 min</p>
+            <p>Sem pré-aquecer. Fique de olho no último minuto, porque o recheio derrete rápido.</p>
+          </li>
+          <li class="metodo">
+            <svg class="metodo__icone" aria-hidden="true"><use href="#i-micro"/></svg>
+            <h3>Micro-ondas</h3>
+            <p class="metodo__medida">10 <span>a</span> 15 s</p>
+            <p>O jeito mais rápido. Fica macio por inteiro, sem a borda crocante. Coma logo em seguida.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8. FEEDBACKS -->
+    <section class="feedbacks secao-escura corte-diagonal corte-diagonal--escuro" id="feedbacks" aria-labelledby="feedbacks-titulo">
+      <div class="feedbacks__conteudo" id="feedbacks-conteudo">
+        <h2 id="feedbacks-titulo">Quem provou, contou.</h2>
+        <p>As avaliações de quem já pediu ficam guardadas nos destaques do nosso Instagram, com foto, mordida e tudo.</p>
+        <a class="botao botao--creme" href="https://www.instagram.com/saints_cookie/" target="_blank" rel="noopener">
+          <svg class="botao__icone" aria-hidden="true"><use href="#i-instagram"/></svg>Ver no Instagram
+        </a>
+      </div>
+    </section>
+
+    <!-- 9. PEDIDO -->
+    <section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+      <div class="pedido__cabeca">
+        <h2 id="pedido-titulo">Monte seu pedido</h2>
+        <p>Escolha sabores e quantidades, diga como quer receber e a mensagem chega pronta no nosso WhatsApp. Nada fica salvo aqui.</p>
+      </div>
+
+      <div class="pedido__grade">
+        <form class="formulario" id="form-pedido" novalidate>
+          <fieldset class="campo-grupo">
+            <legend>Cookies e quantidades</legend>
+            <ul class="lista-sabores" id="lista-sabores"></ul>
+            <p class="erro" id="erro-itens" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="campo">
+            <label for="f-nome">Seu nome</label>
+            <input id="f-nome" name="nome" type="text" autocomplete="given-name" required aria-describedby="erro-nome">
+            <p class="erro" id="erro-nome" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="campo-grupo">
+            <legend>Como você quer receber?</legend>
+            <div class="opcoes">
+              <label class="opcao"><input type="radio" name="tipo" value="Retirada" checked><span>Retirada</span></label>
+              <label class="opcao"><input type="radio" name="tipo" value="Entrega"><span>Entrega</span></label>
+              <label class="opcao"><input type="radio" name="tipo" value="Evento"><span>Evento</span></label>
+            </div>
+          </fieldset>
+
+          <div class="campo" id="campo-endereco" hidden>
+            <label for="f-endereco">Bairro e endereço</label>
+            <input id="f-endereco" name="endereco" type="text" autocomplete="street-address" aria-describedby="erro-endereco">
+            <p class="erro" id="erro-endereco" aria-live="polite"></p>
+          </div>
+
+          <div class="campo">
+            <label for="f-data">Para quando? <span class="opcional">opcional</span></label>
+            <input id="f-data" name="data" type="date">
+          </div>
+
+          <div class="campo">
+            <label for="f-obs">Observações <span class="opcional">opcional</span></label>
+            <textarea id="f-obs" name="obs" rows="3" placeholder="Alergias, sabores da caixa, recado para o cartão de presente…"></textarea>
+          </div>
+
+          <button class="botao botao--grande" type="submit">
+            <svg class="botao__icone" aria-hidden="true"><use href="#i-whatsapp"/></svg>Mandar meu pedido pelo WhatsApp
+          </button>
+          <p class="confirmacao" id="confirmacao" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <aside class="comanda" aria-labelledby="comanda-titulo">
+          <div class="comanda__papel">
+            <h3 class="comanda__titulo" id="comanda-titulo">Seu pedido</h3>
+            <ul class="comanda__itens" id="comanda-itens"></ul>
+            <p class="comanda__vazia" id="comanda-vazia">Sua caixa ainda está vazia. Escolha no cardápio ou aqui ao lado.</p>
+            <div class="comanda__total"><span>Total</span><strong id="comanda-total">0 cookies</strong></div>
+            <p class="comanda__valor" id="comanda-valor" hidden></p>
+            <button class="comanda__limpar" type="button" id="limpar-pedido" hidden>Esvaziar a caixa</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. RODAPÉ -->
+  <footer class="rodape">
+    <div class="rodape__grade">
+      <img class="rodape__logo" src="assets/logo/logo-principal-chocolate-bg.svg" alt="Saint's Cookies" width="220" height="141" loading="lazy">
+      <div class="rodape__info">
+        <p class="rodape__frase">Cookies gourmet artesanais, feitos com exagero em Recife, PE.</p>
+        <ul class="rodape__links">
+          <li><a href="https://wa.me/5581998022315" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>(81) 99802-2315</a></li>
+          <li><a href="https://www.instagram.com/saints_cookie/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>@saints_cookie</a></li>
+        </ul>
+        <!-- PENDENTE: horários de atendimento e áreas de entrega -->
+      </div>
+    </div>
+    <div class="faixa-marca" aria-hidden="true"></div>
+  </footer>
+
+  <!-- Botão flutuante (mobile) -->
+  <a class="flutuante" href="#pedido" id="flutuante" aria-label="Fazer pedido">
+    <span class="flutuante__cookie" aria-hidden="true"></span>
+    <span>Fazer pedido</span>
+    <span class="contador" data-contador hidden>0</span>
+  </a>
+
+  <!-- Detalhe do cookie (bottom sheet) -->
+  <dialog class="folha" id="folha" aria-labelledby="folha-titulo">
+    <div class="folha__conteudo">
+      <button class="folha__fechar" type="button" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+      <div class="folha__arte" id="folha-arte"></div>
+      <h3 class="folha__titulo" id="folha-titulo"></h3>
+      <p class="folha__descricao" id="folha-descricao"></p>
+      <dl class="folha__dados">
+        <dt>Ingredientes</dt><dd id="folha-ingredientes"></dd>
+        <dt>Alergênicos</dt><dd id="folha-alergenicos"></dd>
+      </dl>
+      <div class="folha__acoes" id="folha-acoes"></div>
+    </div>
+  </dialog>
+
+  <p class="aviso-toast" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* Saint's Cookies: tokens do manual da marca. Só estas 4 cores; derivados só em decoração. */
+
+/* Rabert Conan: descomente quando os arquivos (e a licença web) chegarem em assets/fonts/.
+   Enquanto isso, a pilha cai na DM Serif Display (PROVISÓRIO). */
+/*
+@font-face {
+  font-family: "Rabert Conan";
+  src: url("../assets/fonts/RabertConan.woff2") format("woff2"),
+       url("../assets/fonts/RabertConan.otf") format("opentype");
+  font-weight: 400;          (ajustar ao peso real do arquivo)
+  font-style: normal;
+  font-display: swap;
+}
+*/
+
+:root {
+  /* Marca (oficial) */
+  --sc-creme:     #eeebd6;
+  --sc-caramelo:  #c46e32;
+  --sc-canela:    #8e481a;
+  --sc-chocolate: #612e15;
+
+  /* Semânticas */
+  --bg:          var(--sc-creme);
+  --bg-escuro:   var(--sc-chocolate);
+  --bg-alt:      var(--sc-canela);
+  --texto:       var(--sc-chocolate);
+  --texto-claro: var(--sc-creme);
+  --acento:      var(--sc-caramelo);   /* títulos grandes, ícones, o cookie */
+  --acao:        var(--sc-chocolate);  /* botão primário */
+  --acao-hover:  var(--sc-canela);
+
+  /* Derivados (decoração apenas) */
+  --creme-tostado: color-mix(in srgb, var(--sc-creme) 86%, var(--sc-caramelo));  /* skeleton, janelas */
+  --chocolate-tom: color-mix(in srgb, var(--sc-chocolate) 78%, var(--sc-canela)); /* faixa-marca tom sobre tom */
+  --linha:         color-mix(in srgb, var(--sc-chocolate) 22%, transparent);
+
+  /* Tipografia */
+  --font-display: "Rabert Conan", "DM Serif Display", Georgia, serif; /* DM Serif = PROVISÓRIO */
+  --font-body:    "Montserrat", system-ui, sans-serif;
+
+  --t-display: clamp(3.25rem, 11vw, 8.5rem);
+  --t-h1:      clamp(2.5rem, 5vw, 4.5rem);
+  --t-h2:      clamp(2.25rem, 5.5vw, 4rem);
+  --t-h3:      1.05rem;
+  --t-corpo:   1rem;
+  --t-rotulo:  .8rem;
+  --t-botao:   .875rem;
+
+  /* Forma: raio por papel */
+  --raio-janela: clamp(28px, 4vw, 44px);  /* janela da embalagem, onde o cookie aparece */
+  --raio-cartao: 24px;
+  --raio-campo:  14px;
+  --raio-papel:  3px;                     /* comanda e etiqueta: papel impresso */
+  --raio-pill:   999px;
+
+  /* Sombras quentes */
+  --sombra-suave:  0 12px 32px -12px rgba(97, 46, 21, .35);
+  --sombra-cookie: 0 24px 40px -16px rgba(97, 46, 21, .55);
+
+  /* Espaço (base 8) */
+  --u: 8px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --secao: clamp(72px, 12vw, 168px);
+  --secao-curta: clamp(48px, 7vw, 96px);
+  --container: 1200px;
+
+  /* Movimento */
+  --suave: cubic-bezier(.22, .8, .24, 1);
+  --firme: cubic-bezier(.7, 0, .2, 1);
+  --d-micro: 140ms;
+  --d-ui: 280ms;
+  --d-cena: 700ms;
+
+  --topo-altura: 68px;
+}
